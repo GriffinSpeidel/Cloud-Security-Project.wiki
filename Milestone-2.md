@@ -81,7 +81,42 @@ This component secures the exchange of encryption keys, which is crucial for est
 Represents any external entity, such as a service provider or partner, that the client is sending information to. The third party may perform specific tasks or add additional layers of security, interacting with the system through securely exchanged keys. Overall this is usually going to be the end destination for information in transit, as the transfer of classified information in this model is still priority for LockBox.
 
 ---
-This model represents the final implementation diagram of our project
+## Final LockBox Implementation Model
 ![LockBox Diagram (8_17_2024)](https://github.com/user-attachments/assets/3170cfe9-3fc6-417b-8a19-69595e90c501)
 
+This version is specific for the implementation steps in milestone 3 and 4, including the introduction of s3 buckets for storage and KMS for key management. 
+
+The breakdown of the model is as follows:
+
+**Client Server:**
+The central hub that coordinates interactions between various components. It manages requests from client applications and handles processing of encryption and decryption tasks.
+
+**Primary Client App:**
+This application is used by the primary user to handle their files. It interacts with the encryption and key management systems, ensuring that the client file is securely encrypted before being stored or shared. This is going to be in the form of bash scripts that you can run in the Command terminal. 
+
+**Personal Key:**
+A unique key associated with the primary user. This key is used to encrypt the client file, ensuring that only authorized parties can access the contents.
+
+**Client File:**
+The file that is being encrypted and managed within the system. Once encrypted by the personal key, so that it becomes secure for storage or transmission.
+
+**S3:**
+Amazon S3 serves as the storage location for encrypted files. The primary client app uploads the encrypted file to S3, where it remains until it’s retrieved and decrypted by an authorized party.
+
+**KMS (Key Management Service):**
+AWS KMS handles the generation, storage, and management of encryption keys. It interacts with both the client server and the secondary client app to facilitate the secure decryption of files.
+
+**Exchange Key:**
+This key is used to decrypt the file for sharing between the primary and secondary client applications. It is a critical component in ensuring that only the intended recipient can access the shared file.
+
+**Secondary Client/Third Party App:**
+The application used by the secondary user or recipient. It retrieves the shared file, decrypts it using the exchange key, and accesses the decrypted file.
+
+**Shared File:**
+The file that has been shared with the secondary user/third party. After being decrypted by the exchange key, it is ready for use by the secondary client app.
+
+**Decrypted File:**
+The final version of the file after decryption. At this stage, it is accessible to the secondary user in its original, unencrypted form.
+
+This is the plan that was used to make the design implementations in milestone 3. 
 
