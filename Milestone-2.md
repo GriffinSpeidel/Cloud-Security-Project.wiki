@@ -82,3 +82,6 @@ Represents any external entity, such as a service provider or partner, that the 
 
 ---
 This model represents the final implementation diagram of our project
+![LockBox Diagram (8_17_2024)](https://github.com/user-attachments/assets/3170cfe9-3fc6-417b-8a19-69595e90c501)
+
+
