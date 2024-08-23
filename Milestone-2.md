@@ -79,4 +79,6 @@ This component secures the exchange of encryption keys, which is crucial for est
 
 **Third Party:**
 Represents any external entity, such as a service provider or partner, that the client is sending information to. The third party may perform specific tasks or add additional layers of security, interacting with the system through securely exchanged keys. Overall this is usually going to be the end destination for information in transit, as the transfer of classified information in this model is still priority for LockBox.
+
 ---
+This model represents the final implementation diagram of our project
