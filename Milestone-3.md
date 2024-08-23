@@ -64,11 +64,32 @@ This image shows that the indicated key has been applied to the S3 bucket.
 
 The above image shows a test file (the implementation markdown for this project) uploaded to an S3 bucket.
 
+---
 
+# Implementation steps (written):
 
+**Security Group Configuration:**
+We began by creating a security group that would allow SSH access to all server instances. This group applied uniformly across the infrastructure, ensuring that changes could be managed centrally. The screenshot of the security group client illustrates this setup.
 
+**Instance Deployment:**
+Next, we deployed instances using a basic Ubuntu template. Each instance was linked to the previously created security group. The images provided show the instance list and how the security group was applied to ensure consistent access and security.
 
+**Key Management:**
+We created a symmetric key for encrypting data stored in the S3 bucket. This key was essential for maintaining data security within our cloud environment.
 
+**S3 Bucket Configuration:**
+Using the symmetric key generated earlier, we configured an S3 bucket with KMS encryption. This step ensured that all data stored in the bucket remained secure and inaccessible to unauthorized parties.
+
+**Functionality Testing:**
+
+**SSH Tests:**
+We conducted SSH tests to confirm access to various servers within the environment. Successful SSH connections were established with the control server, primary client server, and secondary client server, as shown in the respective screenshots.
+
+**KMS Test:**
+The KMS functionality was tested by creating and applying the encryption key to the S3 bucket. This process ensured that data within the bucket was properly encrypted. Screenshots demonstrate the creation of the key and its application to the S3 bucket.
+
+**S3 Test:**
+Finally, we uploaded a test file (the implementation markdown) to the S3 bucket. This test verified that the bucket was functioning as intended and that data could be securely stored and accessed. The uploaded file is shown in the final screenshot.
 
 
 
