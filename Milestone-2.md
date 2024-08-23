@@ -44,6 +44,38 @@ By encrypting the database, the organization ensures that its most sensitive dat
 **Encrypted Physical Copy:**
 A physical backup is a last line of defense, doubly encrypted—first with the client’s key, then again with the company’s. It’s about ensuring that, even in the worst-case scenario, the organization’s data remains protected.
 
+Again, because of the scope of the project, and the time frame we have, we realized that an implementation of all parts of this company's internals would not be possible. So we decided on hammering down the main product, which is designed to house information of the client, and secure it in transit (more about it in the Repo's README).
+
 ## Original Implementation Plan Diagram
 ![Implementation plan diagram](https://github.com/user-attachments/assets/9e6808c6-bcbd-43bb-aaec-cf72167c78ee)
 
+This is the first implementation of the product LockBox in diagram form, however we quickly realized that this was not specific enough, and did not give much direction to follow. The model of our current implementation plan is similar, but slightly more focused with what needs to be made to meet the deadline. 
+
+**Here’s a breakdown of the components and their roles in this setup:**
+
+**Customer/Client:**
+Represents the end-user interacting with the system. They initiate requests or transactions that must be securely processed within the organization's cloud environment. This is also where (depending on computer literacy and level of security they want) where information will be encrypted before even entering the server using our products. 
+
+**Encryption Method/Application:**
+This component encrypts data before it’s transmitted or stored. By applying encryption, it ensures that sensitive information remains confidential and intact, safeguarding it from unauthorized access.
+
+**Firewall:**
+Mostly the same as the last diagram, as it serves as a protective shield by filtering all incoming and outgoing traffic to the server. It blocks unauthorized access and ensures only legitimate requests are allowed through.
+
+**Server:**
+Acts as the central processing unit, handling requests from clients and managing encrypted data. It interacts with other components to enforce security protocols, process data, and respond to requests.
+
+**Query with Token:**
+This represents a secure method for validating requests to the server. Using an authentication token, this mechanism ensures that authorized requests are processed, adding another security layer. (security is our number 1 priority)
+
+**Encrypted File:**
+The result of the encryption process, this file remains secure whether stored or transmitted. Even if intercepted, the encrypted file protects sensitive data from being accessed by unauthorized parties.
+
+**Request Application:**
+Manages and processes requests within the system. This application may handle tasks like decrypting data, verifying tokens, or forwarding requests. It plays a vital role in ensuring operations are executed securely and smoothly.
+
+**Exchange Key:**
+This component secures the exchange of encryption keys, which is crucial for establishing encrypted communication channels. It ensures both parties can securely encrypt and decrypt data without compromising the information.
+
+Third Party:
+Represents any external entity, such as a service provider or partner, that the client is sending information to. The third party may perform specific tasks or add additional layers of security, interacting with the system through securely exchanged keys. Overall this is usually going to be the end destination for information in transit, as the transfer of classified information in this model is still priority for LockBox.
