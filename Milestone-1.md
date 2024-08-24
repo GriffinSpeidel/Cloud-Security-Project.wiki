@@ -75,6 +75,23 @@ The cloud environment will utilize AWS services to ensure secure storage, access
 - **Second Firewall**  
   - **Label**: "Second Firewall"  
   - **Role**: Protects the internal information of the client and alerts the security team whenever someone connects to that information.
+
+---
+
+## Some of the AWS services that are relevant to this topic are
+
+- FTP
+- GPG
+- Ncrypt
+- SSH
+- OpenSSL
+- VeraCrypt
+- eCryptfs
+- There are also Native AWS databases we can use
+    - This includes:
+    - Api Gateways
+    - AWS Ground Station
+
 ---
 # References
 https://www.youtube.com/watch?v=tOj8MSEIbfA
