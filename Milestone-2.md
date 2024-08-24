@@ -102,7 +102,7 @@ In order to privately allow a collaborator access to a file, the primary client 
 The data recipient can request the file using their own certificate, then decrypt it using the previously shared exchange key.
 
 ---
-## Final LockBox Implementation Model
+# Final LockBox Implementation Model
 ![LockBox Diagram (8_17_2024)](https://github.com/user-attachments/assets/3170cfe9-3fc6-417b-8a19-69595e90c501)
 
 This version is specific for the implementation steps in milestone 3 and 4, including the introduction of s3 buckets for storage and KMS for key management. 
