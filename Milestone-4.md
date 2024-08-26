@@ -54,7 +54,7 @@ In our modeled security service, the user can run our bash scripts to upload, do
 
 ### Usage Guide and Demonstration
 
-Note that utilizing this product requires valid AWS CLI credentials. All that is necessary to begin is an S3 bucket with KMS encryption set up as detailed in Milestone 3 with a folder for each intended user.
+Note that utilizing this product requires valid AWS CLI credentials. All that is necessary to begin is an S3 bucket with KMS encryption set up as detailed in Milestone 3 with a folder for each intended user. The bash scripts can be found under the code directory in this repository.
 
 The following screenshot shows the bucket with a folder for myself and a test folder that was used in the process of development.
 
